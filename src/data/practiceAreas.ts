@@ -31,7 +31,7 @@ export const practiceAreasData: PracticeAreaDetail[] = [
       '6284 sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun',
       '6100 sayılı Hukuk Muhakemeleri Kanunu (HMK)',
     ],
-    image: '/images/hero-office.jpg',
+    image: '/images/law-corridor.jpg',
     relatedArticleSlugs: ['anlasmali-bosanma-sartlari-nelerdir'],
     faqs: [
       {
@@ -166,7 +166,7 @@ export const practiceAreasData: PracticeAreaDetail[] = [
       '634 sayılı Kat Mülkiyeti Kanunu',
       '2004 sayılı İcra ve İflas Kanunu',
     ],
-    image: '/images/hero-office.jpg',
+    image: '/images/law-corridor.jpg',
     relatedArticleSlugs: [
       'kira-tespit-davasi-nedir',
       'kira-sozlesmesinde-dikkat-edilmesi-gerekenler',
@@ -314,7 +314,7 @@ export const practiceAreasData: PracticeAreaDetail[] = [
       '6502 sayılı Tüketicinin Korunması Hakkında Kanun',
       '6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu',
     ],
-    image: '/images/hero-office.jpg',
+    image: '/images/law-corridor.jpg',
     relatedArticleSlugs: ['arabuluculuk-sureci-nasil-isler'],
     faqs: [
       {

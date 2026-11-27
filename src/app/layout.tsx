@@ -26,44 +26,49 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gulbaharav.com';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Av. Gülbahar | Hukuk & Arabuluculuk',
+    default: 'Av. Gülbahar Gedikoğlu Arslantaş | Hukuk & Arabuluculuk',
     template: '%s',
   },
   description:
-    'Profesyonel avukatlık, arabuluculuk ve uzlaştırma hizmetleri. Güvenilir, etik ve şeffaf hukuki danışmanlık.',
+    'Av. Arb. Gülbahar Gedikoğlu Arslantaş — İstanbul Kağıthane’de avukatlık, arabuluculuk, uzlaştırma ve bilirkişilik hizmetleri. Miras, aile ve gayrimenkul hukuku.',
   keywords: [
+    'Gülbahar Gedikoğlu Arslantaş',
     'avukat',
     'arabuluculuk',
     'uzlaştırma',
-    'hukuk bürosu',
-    'hukuki danışmanlık',
-    'avukatlık hizmetleri',
+    'bilirkişilik',
+    'miras hukuku',
+    'vakıflar hukuku',
+    'Kağıthane avukat',
+    'İstanbul avukat',
   ],
-  authors: [{ name: 'Av. Gülbahar' }],
+  authors: [{ name: 'Av. Gülbahar Gedikoğlu Arslantaş' }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: 'Av. Gülbahar | Hukuk & Arabuluculuk',
-    description: 'Profesyonel avukatlık, arabuluculuk ve uzlaştırma hizmetleri.',
+    title: 'Av. Gülbahar Gedikoğlu Arslantaş | Hukuk & Arabuluculuk',
+    description:
+      'Avukatlık, arabuluculuk, uzlaştırma ve bilirkişilik hizmetleri. Miras, aile ve gayrimenkul hukukunda profesyonel danışmanlık.',
     url: SITE_URL,
     type: 'website',
     locale: 'tr_TR',
-    siteName: 'Av. Gülbahar',
+    siteName: 'Av. Gülbahar Gedikoğlu Arslantaş',
     images: [
       {
         url: '/images/hero-office.jpg',
         width: 1200,
         height: 630,
-        alt: 'Av. Gülbahar Hukuk & Arabuluculuk',
+        alt: 'Av. Gülbahar Gedikoğlu Arslantaş Hukuk & Arabuluculuk',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Av. Gülbahar | Hukuk & Arabuluculuk',
-    description: 'Profesyonel avukatlık, arabuluculuk ve uzlaştırma hizmetleri.',
+    title: 'Av. Gülbahar Gedikoğlu Arslantaş | Hukuk & Arabuluculuk',
+    description:
+      'Avukatlık, arabuluculuk, uzlaştırma ve bilirkişilik hizmetleri.',
     images: ['/images/hero-office.jpg'],
   },
 };

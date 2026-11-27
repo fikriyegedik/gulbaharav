@@ -31,7 +31,8 @@ export default function KvkkPage() {
             <p>
               6698 sayılı Kişisel Verilerin Korunması Kanunu (&ldquo;KVKK&rdquo;) uyarınca,
               kişisel verileriniz veri sorumlusu sıfatıyla{' '}
-              <strong>Av. Gülbahar Hukuk &amp; Arabuluculuk Bürosu</strong> ([[PLACEHOLDER: Ofis Adresi]])
+              <strong>Av. Gülbahar Gedikoğlu Arslantaş Hukuk &amp; Arabuluculuk Bürosu</strong>{' '}
+              (Gürsel Mah. Kağıthane Cad. No: 26/2 Kat: 4 D: 28 Kağıthane / İstanbul)
               tarafından aşağıda açıklanan kapsamda işlenebilecektir.
             </p>
 

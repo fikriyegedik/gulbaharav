@@ -4,10 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, BookOpen, CheckCircle2, Scale } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import ArticleCard from '@/components/ArticleCard';
 import CTASection from '@/components/CTASection';
 import { practiceAreasData, getPracticeAreaBySlug } from '@/data/practiceAreas';
-import { getArticles } from '@/lib/wordpress';
 import { generateSEO, generateBreadcrumbSchema, generateLegalServiceSchema } from '@/lib/seo';
 
 interface PageProps {
@@ -32,16 +30,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-export default async function PracticeAreaDetailPage({ params }: PageProps) {
+export default function PracticeAreaDetailPage({ params }: PageProps) {
   const area = getPracticeAreaBySlug(params.slug);
   if (!area) {
     notFound();
   }
-
-  const { articles } = await getArticles(1, 12);
-  const relatedArticles = articles.filter((a) =>
-    area.relatedArticleSlugs.includes(a.slug)
-  );
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Ana Sayfa', url: '/' },
@@ -201,25 +194,6 @@ export default async function PracticeAreaDetailPage({ params }: PageProps) {
           </div>
         </div>
       </section>
-
-      {/* Related Articles */}
-      {relatedArticles.length > 0 && (
-        <section className="section-padding bg-ivory">
-          <div className="container-custom">
-            <div className="text-center mb-12">
-              <div className="gold-separator mb-6" />
-              <h2 className="font-serif text-h3 text-forest-dark">
-                İlgili Hukuki Makaleler
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedArticles.map((article) => (
-                <ArticleCard key={article.id} article={article} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <CTASection />
     </>

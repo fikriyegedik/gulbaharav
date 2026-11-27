@@ -6,43 +6,34 @@ import { motion } from 'framer-motion';
 
 export default function CTASection() {
   return (
-    <section className="relative py-20 md:py-28 bg-forest-dark overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(194, 168, 120, 0.3) 1px, transparent 0)`,
-            backgroundSize: '40px 40px',
-          }}
-        />
-      </div>
-
-      <div className="container-custom relative z-10">
+    <section className="bg-forest py-14 md:py-16 border-t border-gold/20">
+      <div className="container-custom">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto"
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 border-l-2 border-gold pl-6 md:pl-8"
         >
-          <div className="gold-separator mb-8" />
+          <div className="max-w-2xl">
+            <p className="text-gold tracking-[0.22em] uppercase text-[11px] mb-2">
+              Ön Görüşme &amp; Randevu
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl text-ivory mb-2 text-balance">
+              Danışmanlık ve Miras Hukuku Alanında Özel Araştırmalarınız İçin Randevu Alınız
+            </h2>
+            <p className="text-ivory/70 text-sm md:text-base leading-relaxed">
+              Miras hukuku, vakıflar hukuku, tereke temsilciliği ve hukuki süreçlerinizde
+              titiz bir değerlendirme için bizimle iletişime geçebilirsiniz.
+            </p>
+          </div>
 
-          <h2 className="font-serif text-h2 md:text-h1 text-ivory mb-6 text-balance">
-            Hukuki Süreçlerinizde
-            <br />
-            <span className="text-gold">Yanınızdayız</span>
-          </h2>
-
-          <p className="text-ivory/60 text-body-lg mb-10 max-w-xl mx-auto">
-            Hukuki haklarınız konusunda profesyonel destek almak için
-            bizimle iletişime geçebilirsiniz.
-          </p>
-
-          <Link href="/iletisim" className="btn-primary group">
-            İletişime Geçin
-            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-          </Link>
+          <div className="flex-shrink-0">
+            <Link href="/iletisim" className="btn-primary group whitespace-nowrap">
+              Randevu Talep Et
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>

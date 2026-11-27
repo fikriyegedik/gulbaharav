@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, CalendarCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
@@ -12,8 +12,7 @@ const navLinks = [
   { label: 'Avukatlık', href: '/avukatlik' },
   { label: 'Arabuluculuk', href: '/arabuluculuk' },
   { label: 'Uzlaştırma', href: '/uzlastirma' },
-  { label: 'Çalışmalarımız', href: '/calismalarimiz' },
-  { label: 'İletişim', href: '/iletisim' },
+  { label: 'Bilirkişilik', href: '/bilirkisilik' },
 ];
 
 export default function Header() {
@@ -56,31 +55,31 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled || pathname !== '/'
             ? 'bg-forest-dark/95 backdrop-blur-md shadow-lg border-b border-gold/10 py-3.5'
-            : 'bg-gradient-to-b from-forest-dark/80 to-transparent py-5'
+            : 'bg-gradient-to-b from-forest-dark/85 to-transparent py-5'
         }`}
       >
-        <div className="container-custom flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
+        <div className="container-custom flex items-center justify-between gap-6">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center group flex-shrink-0">
             <div className="flex flex-col">
-              <span className="font-serif text-xl md:text-2xl text-ivory tracking-wide group-hover:text-gold transition-colors duration-300">
-                Av. Gülbahar
+              <span className="font-serif text-lg lg:text-xl text-ivory tracking-wide group-hover:text-gold transition-colors duration-300 whitespace-nowrap">
+                Av. Gülbahar Gedikoğlu Arslantaş
               </span>
-              <span className="text-[10px] tracking-[0.3em] uppercase text-gold/80">
+              <span className="text-[10px] tracking-[0.26em] uppercase text-gold/80">
                 Hukuk &amp; Arabuluculuk
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav aria-label="Ana menü" className="hidden lg:flex items-center gap-7">
+          {/* Desktop Nav (6 concise items + 1 Contact/Appointment CTA) */}
+          <nav aria-label="Ana menü" className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm transition-colors duration-300 tracking-wide relative group ${
+                  className={`text-[13px] transition-colors duration-300 tracking-wide relative group whitespace-nowrap ${
                     active ? 'text-gold font-medium' : 'text-ivory/85 hover:text-gold'
                   }`}
                 >
@@ -95,14 +94,16 @@ export default function Header() {
             })}
             <Link
               href="/iletisim"
-              className="btn-primary text-xs py-2.5 px-5 ml-2"
+              className={`btn-primary text-[11px] py-2.5 px-5 ml-1 whitespace-nowrap ${
+                isActive('/iletisim') ? 'bg-gold text-forest-dark' : ''
+              }`}
             >
-              <Phone className="w-3.5 h-3.5 mr-2" />
-              Randevu
+              <CalendarCheck className="w-3.5 h-3.5 mr-2" />
+              İletişim
             </Link>
           </nav>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile/Tablet Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden text-ivory hover:text-gold transition-colors p-2"
@@ -130,7 +131,7 @@ export default function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
               transition={{ duration: 0.25, delay: 0.05 }}
-              className="flex flex-col items-center justify-center h-full gap-5 px-6"
+              className="flex flex-col items-center justify-center h-full gap-4 px-6"
             >
               {navLinks.map((link, index) => {
                 const active = isActive(link.href);
@@ -139,7 +140,7 @@ export default function Header() {
                     key={link.href}
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, delay: 0.04 * index }}
+                    transition={{ duration: 0.25, delay: 0.03 * index }}
                   >
                     <Link
                       href={link.href}
@@ -156,7 +157,7 @@ export default function Header() {
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: 0.32 }}
+                transition={{ duration: 0.25, delay: 0.28 }}
                 className="mt-4"
               >
                 <Link
@@ -164,7 +165,7 @@ export default function Header() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="btn-primary"
                 >
-                  İletişime Geçin
+                  İletişim &amp; Randevu
                 </Link>
               </motion.div>
             </motion.nav>

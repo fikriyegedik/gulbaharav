@@ -1,15 +1,19 @@
 import Link from 'next/link';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin } from 'lucide-react';
+
+const LINKEDIN_URL =
+  'https://www.linkedin.com/in/g%C3%BClbahar-gediko%C4%9Flu-arslanta%C5%9F-475a38437/';
 
 const footerLinks = {
   hizmetler: [
     { label: 'Avukatlık', href: '/avukatlik' },
     { label: 'Arabuluculuk', href: '/arabuluculuk' },
     { label: 'Uzlaştırma', href: '/uzlastirma' },
+    { label: 'Bilirkişilik', href: '/bilirkisilik' },
   ],
   kurumsal: [
     { label: 'Ben Kimim?', href: '/ben-kimim' },
-    { label: 'Çalışmalarımız', href: '/calismalarimiz' },
+    { label: 'Eğitimler ve Uzmanlıklar', href: '/ben-kimim#egitimler-ve-uzmanliklar' },
     { label: 'İletişim', href: '/iletisim' },
   ],
   yasal: [
@@ -27,16 +31,30 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block mb-6">
-              <span className="font-serif text-2xl text-ivory">Av. Gülbahar</span>
+              <span className="font-serif text-2xl text-ivory">
+                Av. Gülbahar Gedikoğlu Arslantaş
+              </span>
               <br />
               <span className="text-[10px] tracking-[0.3em] uppercase text-gold/80">
                 Hukuk &amp; Arabuluculuk
               </span>
             </Link>
             <p className="text-ivory/65 text-sm leading-relaxed mb-6">
-              Profesyonel avukatlık, arabuluculuk ve uzlaştırma hizmetleri ile
+              Avukatlık, arabuluculuk, uzlaştırma ve bilirkişilik hizmetleri ile
               hukuki süreçlerinizde güvenilir çözüm ortağınız.
             </p>
+            <div className="flex items-center gap-4 mb-6">
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profili"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-gold/30 text-xs text-ivory/80 hover:border-gold hover:text-gold transition-colors"
+              >
+                <Linkedin className="w-4 h-4 text-gold" />
+                LinkedIn
+              </a>
+            </div>
             <div className="gold-separator-left" />
           </div>
 
@@ -93,8 +111,8 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-gold mt-1 flex-shrink-0" />
-                <span className="text-sm text-ivory/65">
-                  [[PLACEHOLDER: Ofis Adresi]]
+                <span className="text-sm text-ivory/75 leading-relaxed">
+                  Gürsel Mah. Kağıthane Cad. No: 26/2 Kat: 4 D: 28 Kağıthane / İstanbul
                 </span>
               </li>
               <li>
@@ -120,11 +138,11 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar (extra bottom padding on mobile so MobileContactBar does not cover text) */}
+      {/* Bottom Bar */}
       <div className="border-t border-ivory/10">
         <div className="container-custom pt-6 pb-24 md:py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-ivory/50">
-            © {new Date().getFullYear()} Av. Gülbahar — Tüm hakları saklıdır.
+            © {new Date().getFullYear()} Av. Gülbahar Gedikoğlu Arslantaş — Tüm hakları saklıdır.
           </p>
           <p className="text-xs text-ivory/40 text-center md:text-right">
             Bu site bilgilendirme amaçlıdır; Türkiye Barolar Birliği reklam yasağı kurallarına uygundur.

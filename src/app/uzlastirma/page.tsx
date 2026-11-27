@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CTASection from '@/components/CTASection';
-import { generateSEO } from '@/lib/seo';
+import { generateSEO, generateBreadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = generateSEO({
   title: 'Uzlaştırma Hizmetleri',
-  description: 'Ceza hukukunda uzlaştırma süreci. Uzlaşmaya tabi suçlarda yapılandırılmış ve yasal çerçevede çözüm hizmeti.',
+  description:
+    'Ceza hukuku uyuşmazlıklarında tarafsızlık, gizlilik ve gönüllülük ilkeleri çerçevesinde barışçıl uzlaştırma süreci.',
   path: '/uzlastirma',
 });
 
@@ -20,52 +21,78 @@ const steps = [
 const faqs = [
   {
     question: 'Uzlaştırma ile arabuluculuk arasındaki fark nedir?',
-    answer: 'Arabuluculuk özel hukuk (hukuk davaları) uyuşmazlıklarında uygulanan bir çözüm yöntemidir. Uzlaştırma ise ceza hukukunda, belirli suç tipleri için öngörülmüş bir alternatif çözüm yöntemidir.',
+    answer:
+      'Arabuluculuk özel hukuk (hukuk davaları) uyuşmazlıklarında uygulanan bir çözüm yöntemidir. Uzlaştırma ise ceza hukukunda, belirli suç tipleri için öngörülmüş bir alternatif çözüm yöntemidir.',
   },
   {
     question: 'Hangi suçlar uzlaştırmaya tabidir?',
-    answer: 'Soruşturulması ve kovuşturulması şikâyete bağlı suçlar ile kanunda açıkça uzlaştırma kapsamına alınmış suçlar uzlaşmaya tabidir. Detaylar için 5271 sayılı CMK m. 253 ve ilgili mevzuata bakılmalıdır.',
+    answer:
+      'Soruşturulması ve kovuşturulması şikâyete bağlı suçlar ile kanunda açıkça uzlaştırma kapsamına alınmış suçlar uzlaşmaya tabidir. Detaylar için 5271 sayılı CMK m. 253 ve ilgili mevzuata bakılmalıdır.',
   },
   {
     question: 'Uzlaştırma zorunlu mu?',
-    answer: 'Uzlaşmaya tabi suçlarda uzlaştırma girişiminde bulunulması zorunludur; ancak tarafların uzlaşması zorunlu değildir. Taraflar sürece katılmayı veya uzlaşmayı reddedebilir.',
+    answer:
+      'Uzlaşmaya tabi suçlarda uzlaştırma girişiminde bulunulması zorunludur; ancak tarafların uzlaşması zorunlu değildir. Taraflar sürece katılmayı veya uzlaşmayı reddedebilir.',
   },
   {
     question: 'Uzlaşma sağlanırsa ne olur?',
-    answer: 'Uzlaşma sağlanması halinde, soruşturma aşamasında kovuşturmaya yer olmadığına, kovuşturma aşamasında ise davanın düşmesine karar verilir.',
+    answer:
+      'Uzlaşma sağlanması halinde, soruşturma aşamasında kovuşturmaya yer olmadığına, kovuşturma aşamasında ise davanın düşmesine karar verilir.',
   },
 ];
 
 export default function UzlastirmaPage() {
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: 'Ana Sayfa', url: '/' },
+    { name: 'Uzlaştırma', url: '/uzlastirma' },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Page Header */}
       <section className="bg-forest-dark pt-32 pb-16">
         <div className="container-custom">
           <Breadcrumbs items={[{ label: 'Uzlaştırma' }]} />
           <div className="gold-separator-left mb-6 mt-4" />
+          <p className="text-gold tracking-[0.25em] uppercase text-xs mb-3">
+            Ceza Hukukunda Onarıcı Adalet
+          </p>
           <h1 className="font-serif text-h1 text-ivory mb-4">Uzlaştırma</h1>
-          <p className="text-ivory/60 text-body-lg max-w-2xl">
+          <p className="text-ivory/75 text-body-lg max-w-2xl">
             Ceza hukukunda uzlaşmaya elverişli suçlarda, yasal çerçevede
-            yapılandırılmış çözüm süreci.
+            yapılandırılmış barışçıl çözüm süreci.
           </p>
         </div>
       </section>
 
-      {/* What is Conciliation */}
+      {/* Main Content */}
       <section className="section-padding bg-white">
-        <div className="article-container">
-          <h2 className="font-serif text-h2 text-forest-dark mb-4">Uzlaştırma Nedir?</h2>
+        <div className="article-container space-y-5">
+          <h2 className="font-serif text-h2 text-forest-dark mb-4">
+            Uzlaştırma Faaliyetlerimiz
+          </h2>
           <div className="gold-separator-left mb-6" />
-          <p className="text-charcoal/70 text-body-lg leading-relaxed mb-4">
-            Uzlaştırma, ceza hukukunda şikâyete bağlı suçlar ile kanunda açıkça belirtilen
-            belirli suçlar için öngörülen alternatif bir uyuşmazlık çözüm yöntemidir. Bu süreçte,
-            bağımsız bir uzlaştırmacı tarafların bir araya gelmesini ve uyuşmazlığın giderilmesini
-            sağlamaya çalışır.
+          <p className="text-charcoal/75 text-body-lg leading-relaxed">
+            Çok yönlü hukuk pratiği ve sürekli mesleki gelişim anlayışı doğrultusunda{' '}
+            <strong>Gülbahar Gedikoğlu Arslantaş</strong>, avukatlık ve arabuluculuk
+            çalışmalarının yanında uzlaştırmacılık görevini de aktif olarak yürütmektedir.
           </p>
-          <p className="text-charcoal/60 text-body leading-relaxed">
-            5271 sayılı Ceza Muhakemesi Kanunu&apos;nun 253-255. maddeleri ile düzenlenen uzlaştırma,
-            ceza yargılamasının her aşamasında başvurulabilecek bir kurumdur.
+          <p className="text-charcoal/70 text-body leading-relaxed">
+            Ceza hukuku kapsamında uzlaşmaya tabi uyuşmazlıklarda, tarafların karşılıklı
+            iletişimi ve özgür iradeleriyle uzlaşıya ulaşmalarına rehberlik ederek onarıcı
+            adalet sürecine katkı sağlamaktadır.
+          </p>
+          <p className="text-charcoal/70 text-body leading-relaxed">
+            5271 sayılı Ceza Muhakemesi Kanunu’nun 253–255. maddeleri çerçevesinde
+            yürütülen bu süreçte <strong>tarafsızlık</strong>, <strong>gizlilik</strong> ve{' '}
+            <strong>gönüllülük</strong> ilkelerini temel alarak yapıcı bir diyalog zemini
+            oluşturmayı ve ihtilafların hukukun öngördüğü sınırlar içinde barışçıl biçimde
+            çözüme kavuşturulmasını amaçlamaktadır.
           </p>
         </div>
       </section>
@@ -82,7 +109,7 @@ export default function UzlastirmaPage() {
             {steps.map((step, index) => (
               <div key={step.number} className="flex gap-6 mb-8 last:mb-0">
                 <div className="flex flex-col items-center">
-                  <div className="w-12 h-12 border-2 border-gold flex items-center justify-center text-gold font-serif text-lg">
+                  <div className="w-12 h-12 border-2 border-gold flex items-center justify-center text-gold-dark font-serif text-lg bg-white">
                     {step.number}
                   </div>
                   {index < steps.length - 1 && (
@@ -91,7 +118,7 @@ export default function UzlastirmaPage() {
                 </div>
                 <div className="pt-2 pb-8">
                   <h3 className="font-serif text-xl text-forest-dark mb-2">{step.title}</h3>
-                  <p className="text-charcoal/60 leading-relaxed">{step.description}</p>
+                  <p className="text-charcoal/65 leading-relaxed">{step.description}</p>
                 </div>
               </div>
             ))}
@@ -109,9 +136,9 @@ export default function UzlastirmaPage() {
 
           <div className="space-y-6">
             {faqs.map((faq) => (
-              <div key={faq.question} className="border-b border-charcoal/5 pb-6">
+              <div key={faq.question} className="border-b border-charcoal/10 pb-6">
                 <h3 className="font-serif text-lg text-forest-dark mb-3">{faq.question}</h3>
-                <p className="text-charcoal/60 leading-relaxed">{faq.answer}</p>
+                <p className="text-charcoal/65 leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>

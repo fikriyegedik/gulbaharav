@@ -40,7 +40,7 @@ function mapWPArticle(post: WPArticle): Article {
     category: terms?.[0]?.name || 'Genel',
     categorySlug: terms?.[0]?.slug || 'genel',
     readingTime: calculateReadingTime(post.content.rendered),
-    author: author?.name || 'Av. Gülbahar',
+    author: author?.name || 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: acfLegislation,
     headings,
   };

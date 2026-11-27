@@ -17,6 +17,7 @@ export default function ContactForm() {
     subject: '',
     message: '',
     kvkkConsent: false,
+    website: '', // honeypot
   });
 
   const [formState, setFormState] = useState<FormState>({
@@ -38,10 +39,27 @@ export default function ContactForm() {
     setFormState({ status: 'loading', message: '' });
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setFormState({
+          status: 'error',
+          message: data.error || 'Mesaj gönderilirken bir hata oluştu.',
+        });
+        return;
+      }
+
       setFormState({
         status: 'success',
-        message: 'Mesajınız başarıyla iletildi. En kısa sürede size dönüş yapılacaktır.',
+        message:
+          data.message ||
+          'Mesajınız başarıyla iletildi. En kısa sürede size dönüş yapılacaktır.',
       });
       setFormData({
         name: '',
@@ -50,11 +68,12 @@ export default function ContactForm() {
         subject: '',
         message: '',
         kvkkConsent: false,
+        website: '',
       });
     } catch {
       setFormState({
         status: 'error',
-        message: 'Mesaj gönderilirken bir hata oluştu. Lütfen tekrar deneyiniz.',
+        message: 'Bağlantı hatası oluştu. Lütfen tekrar deneyiniz.',
       });
     }
   };
@@ -71,6 +90,18 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 bg-white p-6 md:p-8 border border-charcoal/10">
+      {/* Honeypot field for spam protection */}
+      <input
+        type="text"
+        name="website"
+        value={formData.website}
+        onChange={handleChange}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-charcoal/80 mb-2">
@@ -132,10 +163,13 @@ export default function ContactForm() {
             className="w-full px-4 py-3 border border-charcoal/15 bg-ivory/30 focus:bg-white focus:border-gold focus:ring-1 focus:ring-gold/30 outline-none transition-colors text-charcoal"
           >
             <option value="">Konu seçiniz</option>
+            <option value="miras-ozel-arastirma">
+              Danışmanlık ve Miras Hukuku Özel Araştırma Randevusu
+            </option>
             <option value="avukatlik">Avukatlık Hizmeti</option>
             <option value="arabuluculuk">Arabuluculuk</option>
             <option value="uzlastirma">Uzlaştırma</option>
-            <option value="danismanlik">Hukuki Danışmanlık</option>
+            <option value="bilirkisilik">Bilirkişilik</option>
             <option value="diger">Diğer</option>
           </select>
         </div>
@@ -153,7 +187,7 @@ export default function ContactForm() {
           value={formData.message}
           onChange={handleChange}
           className="w-full px-4 py-3 border border-charcoal/15 bg-ivory/30 focus:bg-white focus:border-gold focus:ring-1 focus:ring-gold/30 outline-none transition-colors text-charcoal resize-y"
-          placeholder="Mesajınızı yazınız..."
+          placeholder="Randevu talebinizi veya mesajınızı yazınız..."
         />
       </div>
 
@@ -197,7 +231,7 @@ export default function ContactForm() {
         ) : (
           <>
             <Send className="w-4 h-4 mr-2" />
-            Mesaj Gönder
+            Randevu / Mesaj Gönder
           </>
         )}
       </button>

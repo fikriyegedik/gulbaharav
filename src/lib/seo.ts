@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 
-const SITE_NAME = 'Av. Gülbahar | Hukuk & Arabuluculuk';
+const SITE_NAME = 'Av. Gülbahar Gedikoğlu Arslantaş | Hukuk & Arabuluculuk';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gulbaharav.com';
-const SITE_DESCRIPTION = 'Profesyonel avukatlık, arabuluculuk ve uzlaştırma hizmetleri. Güvenilir, etik ve şeffaf hukuki danışmanlık.';
+const SITE_DESCRIPTION =
+  'Av. Arb. Gülbahar Gedikoğlu Arslantaş — İstanbul Kağıthane’de avukatlık, arabuluculuk, uzlaştırma ve bilirkişilik hizmetleri. Miras, aile ve gayrimenkul hukukunda profesyonel danışmanlık.';
+const LINKEDIN_URL =
+  'https://www.linkedin.com/in/g%C3%BClbahar-gediko%C4%9Flu-arslanta%C5%9F-475a38437/';
 
 interface SEOParams {
   title?: string;
@@ -26,7 +29,7 @@ export function generateSEO({
   article,
   noIndex = false,
 }: SEOParams): Metadata {
-  const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+  const pageTitle = title ? `${title} | Av. Gülbahar Gedikoğlu Arslantaş` : SITE_NAME;
   const pageDescription = description || SITE_DESCRIPTION;
   const url = `${SITE_URL}${path}`;
 
@@ -83,6 +86,7 @@ export function generateArticleSchema(article: {
     author: {
       '@type': 'Person',
       name: article.author,
+      sameAs: LINKEDIN_URL,
     },
     publisher: {
       '@type': 'Organization',
@@ -105,14 +109,14 @@ export function generateLegalServiceSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
+    sameAs: [LINKEDIN_URL],
     address: {
       '@type': 'PostalAddress',
-      addressLocality: '[[PLACEHOLDER: Şehir]]',
+      streetAddress: 'Gürsel Mah. Kağıthane Cad. No: 26/2 Kat: 4 D: 28',
+      addressLocality: 'Kağıthane',
+      addressRegion: 'İstanbul',
       addressCountry: 'TR',
     },
-    telephone: '[[PLACEHOLDER: Telefon]]',
-    email: '[[PLACEHOLDER: E-posta]]',
-    priceRange: '$$',
   };
 }
 

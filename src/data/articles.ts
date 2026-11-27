@@ -55,7 +55,7 @@ const rawSampleArticles: Article[] = [
     category: 'Hukuki Makaleler',
     categorySlug: 'hukuki-makaleler',
     readingTime: 6,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: [
       '6098 sayılı Türk Borçlar Kanunu (m. 344 - m. 345)',
       '6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu (m. 18/B)',
@@ -99,7 +99,7 @@ const rawSampleArticles: Article[] = [
     category: 'Avukatlık',
     categorySlug: 'avukatlik',
     readingTime: 7,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: [
       '4857 sayılı İş Kanunu (m. 18 - m. 21)',
       '7036 sayılı İş Mahkemeleri Kanunu (m. 3)',
@@ -140,7 +140,7 @@ const rawSampleArticles: Article[] = [
     category: 'Arabuluculuk',
     categorySlug: 'arabuluculuk',
     readingTime: 6,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: [
       '6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu',
       'Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu Yönetmeliği',
@@ -180,7 +180,7 @@ const rawSampleArticles: Article[] = [
     category: 'Hukuki Makaleler',
     categorySlug: 'hukuki-makaleler',
     readingTime: 6,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: ['4721 sayılı Türk Medeni Kanunu (m. 166/3)'],
     content: `
       <p>Anlaşmalı boşanma, evlilik birliğinin temelinden sarsıldığı kabul edilerek eşlerin boşanma ve boşanmanın mali ile kişisel sonuçları üzerinde uzlaşmaları halinde başvurdukları en hızlı ve en az yıpratıcı boşanma yoludur.</p>
@@ -213,7 +213,7 @@ const rawSampleArticles: Article[] = [
     category: 'Hukuki Makaleler',
     categorySlug: 'hukuki-makaleler',
     readingTime: 5,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: ['4721 sayılı Türk Medeni Kanunu (m. 605 - m. 618)'],
     content: `
       <p>Türk hukukunda miras, miras bırakanın ölümüyle birlikte külli halefiyet ilkesi gereği tüm aktif ve pasifleriyle (borçlarıyla) mirasçılara geçer. Terekenin borca batık olması veya kişisel nedenlerle mirası kabul etmek istemeyen mirasçılar, 4721 sayılı Türk Medeni Kanunu’nun 605 ve devamı maddeleri uyarınca <strong>mirası reddetme</strong> hakkına sahiptir.</p>
@@ -242,7 +242,7 @@ const rawSampleArticles: Article[] = [
     category: 'Avukatlık',
     categorySlug: 'avukatlik',
     readingTime: 6,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: ['2004 sayılı İcra ve İflas Kanunu (İİK)'],
     content: `
       <p>İcra takibi, borcunu rızasıyla ödemeyen borçludan alacağın devletin cebri icra organları (icra daireleri) aracılığıyla tahsil edilmesini sağlayan hukuki süreçtir. 2004 sayılı İcra ve İflas Kanunu’na göre temel takip yolları şunlardır:</p>
@@ -271,7 +271,7 @@ const rawSampleArticles: Article[] = [
     category: 'Avukatlık',
     categorySlug: 'avukatlik',
     readingTime: 8,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: [
       '4857 sayılı İş Kanunu',
       '1475 sayılı İş Kanunu (m. 14 - Kıdem Tazminatı)',
@@ -306,7 +306,7 @@ const rawSampleArticles: Article[] = [
     category: 'Hukuki Makaleler',
     categorySlug: 'hukuki-makaleler',
     readingTime: 6,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: ['6098 sayılı Türk Borçlar Kanunu (m. 49 - m. 58)'],
     content: `
       <p>Hukuka aykırı ve kusurlu bir davranış sonucunda bir başkasının malvarlığında veya kişilik değerlerinde meydana gelen zararın giderilmesi yükümlülüğü tazminat hukukunun temelini oluşturur.</p>
@@ -331,7 +331,7 @@ const rawSampleArticles: Article[] = [
     category: 'Uzlaştırma',
     categorySlug: 'uzlastirma',
     readingTime: 6,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: [
       '5271 sayılı Ceza Muhakemesi Kanunu (m. 253 - m. 255)',
       'Ceza Muhakemesinde Uzlaştırma Yönetmeliği',
@@ -364,7 +364,7 @@ const rawSampleArticles: Article[] = [
     category: 'Güncel Hukuki Gelişmeler',
     categorySlug: 'guncel-hukuki-gelismeler',
     readingTime: 7,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: ['6098 sayılı Türk Borçlar Kanunu (m. 299 - m. 356)'],
     content: `
       <p>Kira sözleşmesi hazırlanırken veya imzalanırken dikkat edilmeyen genel ifadeler, ileride hem kiracı hem de kiraya veren açısından ciddi uyuşmazlıklara yol açabilmektedir.</p>
@@ -391,7 +391,7 @@ const rawSampleArticles: Article[] = [
     category: 'Arabuluculuk',
     categorySlug: 'arabuluculuk',
     readingTime: 5,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: ['6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu'],
     content: `
       <p>İhtiyari arabuluculuk, kanunen dava şartı kapsamında bulunmayan ancak tarafların üzerinde serbestçe tasarruf edebileceği uyuşmazlıklarda, yargılamaya gitmeden veya dava devam ederken kendi iradeleriyle başvurdukları çözüm yoludur.</p>
@@ -418,7 +418,7 @@ const rawSampleArticles: Article[] = [
     category: 'Mevzuat ve Yargıtay Kararları',
     categorySlug: 'mevzuat-ve-yargitay-kararlari',
     readingTime: 6,
-    author: 'Av. Gülbahar',
+    author: 'Av. Gülbahar Gedikoğlu Arslantaş',
     legislation: ['7036 sayılı İş Mahkemeleri Kanunu (m. 3)', '6325 sayılı Kanun'],
     content: `
       <p>7036 sayılı İş Mahkemeleri Kanunu’nun 3. maddesi uyarınca, kanuna, bireysel veya toplu iş sözleşmesine dayanan işçi veya işveren alacağı ve tazminatı ile işe iade talebiyle açılan davalarda, arabulucuya başvurulmuş olması <strong>dava şartıdır</strong>.</p>

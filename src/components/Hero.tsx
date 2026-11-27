@@ -11,7 +11,7 @@ export default function Hero() {
       {/* Editorial Hero Background Photography */}
       <Image
         src="/images/hero-office.jpg"
-        alt="Butik hukuk bürosu iç mekanı"
+        alt="Av. Gülbahar Gedikoğlu Arslantaş Hukuk ve Arabuluculuk Bürosu"
         fill
         priority
         quality={85}
@@ -47,9 +47,9 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-gold tracking-[0.3em] uppercase text-xs md:text-sm mb-6"
+            className="text-gold tracking-[0.28em] uppercase text-xs md:text-sm mb-6"
           >
-            Avukatlık &middot; Arabuluculuk &middot; Uzlaştırma
+            Avukatlık &middot; Arabuluculuk &middot; Uzlaştırma &middot; Bilirkişilik
           </motion.p>
 
           {/* Main Headline */}
@@ -71,8 +71,8 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.55 }}
             className="text-ivory/80 text-body-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed"
           >
-            Profesyonel hukuki danışmanlık ve temsil hizmetleriyle,
-            haklarınızı en etkin şekilde korumak için yanınızdayız.
+            Av. Gülbahar Gedikoğlu Arslantaş — Miras, aile ve gayrimenkul hukuku başta olmak
+            üzere hukuki danışmanlık ve alternatif uyuşmazlık çözüm hizmetleriyle yanınızdayız.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -86,14 +86,14 @@ export default function Hero() {
               İletişime Geçin
               <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link href="/calismalarimiz" className="btn-secondary w-full sm:w-auto">
-              Çalışmalarımızı İnceleyin
+            <Link href="/avukatlik" className="btn-secondary w-full sm:w-auto">
+              Hizmet Alanlarımız
             </Link>
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Scroll indicator anchored safely to section bottom */}
+      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
