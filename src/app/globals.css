@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans text-charcoal bg-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-forest-dark;
+  }
+}
+
+@layer components {
+  .gold-separator {
+    @apply w-16 h-px bg-gold mx-auto;
+  }
+
+  .gold-separator-left {
+    @apply w-16 h-px bg-gold;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 border border-gold text-gold
+           font-sans font-medium text-xs md:text-sm tracking-[0.18em] uppercase
+           transition-all duration-300 ease-in-out
+           hover:bg-gold hover:text-forest-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-3.5
+           font-sans font-medium text-xs md:text-sm tracking-[0.18em] uppercase
+           text-ivory/90 border border-ivory/30
+           transition-all duration-300 ease-in-out
+           hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center px-8 py-3.5 border border-gold bg-forest text-gold
+           font-sans font-medium text-xs md:text-sm tracking-[0.18em] uppercase
+           transition-all duration-300 ease-in-out
+           hover:bg-gold hover:text-forest-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-28;
+  }
+
+  .container-custom {
+    @apply max-w-content mx-auto px-5 sm:px-6 md:px-8 lg:px-12;
+  }
+
+  .article-container {
+    @apply max-w-article mx-auto px-5 sm:px-6 md:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
