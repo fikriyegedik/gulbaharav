@@ -9,6 +9,17 @@ interface FormState {
   message: string;
 }
 
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/gedikfikriye1@gmail.com';
+
+const subjectLabels: Record<string, string> = {
+  'miras-ozel-arastirma': 'Danışmanlık ve Miras Hukuku Özel Araştırma Randevusu',
+  avukatlik: 'Avukatlık Hizmeti',
+  arabuluculuk: 'Arabuluculuk',
+  uzlastirma: 'Uzlaştırma',
+  bilirkisilik: 'Bilirkişilik',
+  diger: 'Diğer',
+};
+
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
@@ -28,6 +39,10 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (formData.website) {
+      return;
+    }
+
     if (!formData.kvkkConsent) {
       setFormState({
         status: 'error',
@@ -38,28 +53,51 @@ export default function ContactForm() {
 
     setFormState({ status: 'loading', message: '' });
 
+    const subjectText = subjectLabels[formData.subject] || formData.subject;
+
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `[Web Sitesi] ${subjectText} - ${formData.name.trim()}`,
+          _template: 'table',
+          _honey: formData.website,
+          'Ad Soyad': formData.name.trim(),
+          'E-posta': formData.email.trim(),
+          Telefon: formData.phone.trim() || 'Belirtilmedi',
+          Konu: subjectText,
+          Mesaj: formData.message.trim(),
+          email: formData.email.trim(),
+        }),
       });
 
       const data = await response.json();
 
-      if (!response.ok) {
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        const msg = String(data.message || '');
+        if (msg.toLowerCase().includes('activation')) {
+          setFormState({
+            status: 'success',
+            message:
+              'İlk gönderim için gedikfikriye1@gmail.com adresine bir onay bağlantısı gönderildi. E-postadaki "Activate Form" butonuna tıkladıktan sonra tüm mesajlar doğrudan iletilecektir.',
+          });
+          return;
+        }
+
         setFormState({
           status: 'error',
-          message: data.error || 'Mesaj gönderilirken bir hata oluştu.',
+          message: msg || 'Mesaj gönderilirken bir hata oluştu. Lütfen tekrar deneyiniz.',
         });
         return;
       }
 
       setFormState({
         status: 'success',
-        message:
-          data.message ||
-          'Mesajınız başarıyla iletildi. En kısa sürede size dönüş yapılacaktır.',
+        message: 'Mesajınız başarıyla iletildi. En kısa sürede size dönüş yapılacaktır.',
       });
       setFormData({
         name: '',
@@ -73,7 +111,7 @@ export default function ContactForm() {
     } catch {
       setFormState({
         status: 'error',
-        message: 'Bağlantı hatası oluştu. Lütfen tekrar deneyiniz.',
+        message: 'Bağlantı hatası oluştu. Lütfen internet bağlantınızı kontrol edip tekrar deneyiniz.',
       });
     }
   };
