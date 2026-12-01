@@ -110,6 +110,8 @@ export function generateLegalServiceSchema() {
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     sameAs: [LINKEDIN_URL],
+    telephone: '+905340652961',
+    email: 'av.gulbahargedikoglu@gmail.com',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Gürsel Mah. Kağıthane Cad. No: 26/2 Kat: 4 D: 28',

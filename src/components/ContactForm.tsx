@@ -9,7 +9,7 @@ interface FormState {
   message: string;
 }
 
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/gedikfikriye1@gmail.com';
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/av.gulbahargedikoglu@gmail.com';
 
 const subjectLabels: Record<string, string> = {
   'miras-ozel-arastirma': 'Danışmanlık ve Miras Hukuku Özel Araştırma Randevusu',
@@ -83,7 +83,7 @@ export default function ContactForm() {
           setFormState({
             status: 'success',
             message:
-              'İlk gönderim için gedikfikriye1@gmail.com adresine bir onay bağlantısı gönderildi. E-postadaki "Activate Form" butonuna tıkladıktan sonra tüm mesajlar doğrudan iletilecektir.',
+              'İlk gönderim için av.gulbahargedikoglu@gmail.com adresine bir onay bağlantısı gönderildi. E-postadaki "Activate Form" butonuna tıkladıktan sonra tüm mesajlar doğrudan iletilecektir.',
           });
           return;
         }

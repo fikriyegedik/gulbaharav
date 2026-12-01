@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
     }
 
     const recipientEmail =
-      process.env.CONTACT_RECIPIENT_EMAIL || 'gedikfikriye1@gmail.com';
+      process.env.CONTACT_RECIPIENT_EMAIL || 'av.gulbahargedikoglu@gmail.com';
     const smtpUser = process.env.SMTP_USER || recipientEmail;
     const smtpPass = process.env.SMTP_PASS;
 

@@ -117,20 +117,20 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+900000000000"
-                  className="flex items-center gap-3 text-sm text-ivory/65 hover:text-gold transition-colors"
+                  href="tel:+905340652961"
+                  className="flex items-center gap-3 text-sm text-ivory/75 hover:text-gold transition-colors"
                 >
                   <Phone className="w-4 h-4 text-gold flex-shrink-0" />
-                  [[PLACEHOLDER: Telefon]]
+                  0534 065 29 61
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:info@gulbaharav.com"
-                  className="flex items-center gap-3 text-sm text-ivory/65 hover:text-gold transition-colors"
+                  href="mailto:av.gulbahargedikoglu@gmail.com"
+                  className="flex items-center gap-3 text-sm text-ivory/75 hover:text-gold transition-colors break-all"
                 >
                   <Mail className="w-4 h-4 text-gold flex-shrink-0" />
-                  [[PLACEHOLDER: E-posta]]
+                  av.gulbahargedikoglu@gmail.com
                 </a>
               </li>
             </ul>

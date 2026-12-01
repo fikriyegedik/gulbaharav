@@ -78,10 +78,10 @@ export default function IletisimPage() {
                   <div>
                     <h3 className="font-medium text-forest-dark text-sm mb-1">Telefon</h3>
                     <a
-                      href="tel:+900000000000"
-                      className="text-charcoal/65 text-sm hover:text-gold-dark transition-colors"
+                      href="tel:+905340652961"
+                      className="text-charcoal/75 text-sm hover:text-gold-dark transition-colors"
                     >
-                      [[PLACEHOLDER: Telefon Numarası]]
+                      0534 065 29 61
                     </a>
                   </div>
                 </div>
@@ -93,10 +93,10 @@ export default function IletisimPage() {
                   <div>
                     <h3 className="font-medium text-forest-dark text-sm mb-1">E-posta</h3>
                     <a
-                      href="mailto:info@gulbaharav.com"
-                      className="text-charcoal/65 text-sm hover:text-gold-dark transition-colors"
+                      href="mailto:av.gulbahargedikoglu@gmail.com"
+                      className="text-charcoal/75 text-sm hover:text-gold-dark transition-colors break-all"
                     >
-                      [[PLACEHOLDER: E-posta Adresi]]
+                      av.gulbahargedikoglu@gmail.com
                     </a>
                   </div>
                 </div>
@@ -108,12 +108,12 @@ export default function IletisimPage() {
                   <div>
                     <h3 className="font-medium text-forest-dark text-sm mb-1">WhatsApp</h3>
                     <a
-                      href="https://wa.me/900000000000"
+                      href="https://wa.me/905340652961"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-charcoal/65 text-sm hover:text-gold-dark transition-colors"
+                      className="text-charcoal/75 text-sm hover:text-gold-dark transition-colors"
                     >
-                      WhatsApp ile İletişim
+                      WhatsApp ile İletişim (0534 065 29 61)
                     </a>
                   </div>
                 </div>
